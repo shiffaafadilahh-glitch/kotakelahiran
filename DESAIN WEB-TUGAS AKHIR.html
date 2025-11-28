@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirebon: Pesona Priangan Timur (Warna Cerah dan Rapi)</title>
+    <!-- Memuat Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Mengatur font default Inter */
+        html { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        /* Definisi Warna Custom (CERAH: Emas & Biru) */
+        .color-accent { color: #FFD700; } /* Kuning Emas Cerah untuk aksen */
+        .bg-dark { background-color: #1F2937; } /* Biru Tua untuk header/footer */
+        .border-accent-left { border-left-color: #FFD700; } /* Yellow accent for cards */
+
+        /* Kelas untuk kartu (card) dengan border kuning emas di kiri dan shadow yang lebih cerah */
+        .cirebon-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 16px; /* Lebih rounded */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08); /* Shadow yang lebih halus */
+            transition: all 0.4s ease-in-out;
+            border-left: 8px solid #FFD700; /* Kuning Emas accent */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cirebon-card:hover {
+            transform: translateY(-8px); /* Efek lift */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-left-color: #FFA500; /* Kuning yang sedikit lebih gelap saat hover */
+        }
+
+        /* Gaya untuk navigasi */
+        nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.95); 
+        }
+
+        /* Gaya untuk Judul Bagian */
+        .section-title {
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px; /* Lebih tebal */
+            background-color: #FFD700; /* Kuning Emas sebagai aksen */
+            border-radius: 3px;
+        }
+
+        /* Gaya Hero Title (Diperkuat) */
+        .hero-title {
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.7); /* Shadow lebih kuat */
+        }
+
+        /* Gaya Khusus untuk Kartu Kuliner & Seni Budaya (membuatnya lebih kompak) */
+        .compact-card {
+            padding: 1rem;
+            height: 100%; 
+        }
+        .media-image {
+            aspect-ratio: 4/3; /* Membuat gambar lebih kotak */
+            width: 100%;
+            object-fit: cover;
+        }
+
+    </style>
+    <!-- Font Inter --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Icon Placeholder (lucide-react, simple SVG look) --><script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#F0F8FF] text-gray-800"> <!-- Latar belakang Biru Muda/Sky Blue -->
+
+    <!-- 1. Navigasi Bar --><nav class="sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="text-4xl font-black text-gray-900 tracking-widest hover:text-gray-700 transition duration-300 color-accent">CIREBON</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#sejarah" class="text-base font-semibold text-gray-700 hover:text-gray-900 transition duration-300">Sejarah</a>
+                    <a href="#kuliner" class="text-base font-semibold text-gray-700 hover:text-gray-900 transition duration-300">Kuliner</a>
+                    <a href="#pariwisata" class="text-base font-semibold text-gray-700 hover:text-gray-900 transition duration-300">Pariwisata</a>
+                    <a href="#seni" class="text-base font-semibold text-gray-700 hover:text-gray-900 transition duration-300">Seni & Budaya</a>
+                    <a href="#agama" class="text-base font-semibold text-gray-700 hover:text-gray-900 transition duration-300">Keagamaan</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- 2. Bagian Hero (Beranda) - Layout BERTUMPUK (Text di atas, Gambar di bawah) -->
+    <header id="home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-20">
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+            <!-- Atas: Konten Teks (Penuh lebar) -->
+            <div class="w-full p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-[#f7fdfd]">
+                <span class="text-xl font-semibold color-accent mb-3 uppercase tracking-wider">Selamat datang di Cirebon</span>
+                <h1 class="text-5xl md:text-6xl font-extrabold mb-4 text-gray-900 tracking-tight leading-tight">
+                    Warisan Budaya Nusantara, Kota Para Wali
+                </h1>
+                <h2 class="text-lg md:text-xl font-normal mb-8 text-gray-600">
+                    Jelajahi kisah arsitektur keraton, kuliner khas, dan destinasi spiritual yang membentuk jati diri Kota Udang.
+                </h2>
+                <a href="#sejarah" class="inline-block self-start bg-yellow-400 text-gray-900 font-extrabold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-500 transition duration-300 transform hover:scale-105 uppercase text-base">Mulai Jelajah</a>
+            </div>
+            
+            <!-- Bawah: Gambar (Penuh lebar) -->
+            <div class="w-full flex items-center justify-center pt-0 px-8 pb-8 bg-dark">
+                 <!-- GAMBAR ASLI CIREBON DARI IMAGUR -->
+                <img src="https://i.imgur.com/NbPVtjk.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/1200x500/1F2937/FFD700?text=Pemandangan+Khas+Cirebon'" alt="Cirebon Bersinar" class="rounded-xl w-full h-auto object-cover shadow-2xl border-4 border-yellow-400">
+            </div>
+        </div>
+    </header>
+    
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-20">
+
+        <!-- 3. Bagian Sejarah & Kelahiran (Layout Stacked - Hanya Teks) --><section id="sejarah" class="pb-20">
+            <h2 class="section-title text-4xl font-extrabold text-gray-900 mb-16 text-center">I. Sejarah & Kelahiran</h2>
+            <div class="space-y-12 bg-white p-8 rounded-3xl shadow-2xl">
+                <!-- BLOK TEKS (Sejarah Baru) --><div class="space-y-6">
+                    <h3 class="text-4xl font-bold text-gray-800">Dari Caruban Menjadi Kesultanan Cirebon</h3>
+                    <div class="text-lg leading-relaxed space-y-4">
+                        <p class="text-gray-700 border-l-4 border-yellow-400 pl-4">
+                            Kota Cirebon berawal dari sebuah desa kecil di pesisir bernama Caruban, yang berarti “campuran”, karena dihuni oleh berbagai suku dan pedagang luar daerah. Seiring ramainya perdagangan di pesisir utara Jawa pada abad ke-15, Caruban berkembang menjadi pelabuhan besar. 
+                        </p>
+                        <p class="text-gray-700 border-l-4 border-yellow-400 pl-4">
+                            Pada masa itu, **Sunan Gunung Jati** datang dan menyebarkan Islam, lalu mendirikan Kesultanan Cirebon, sehingga wilayah ini resmi tumbuh menjadi kota yang teratur dan berpengaruh.
+                        </p>
+                        <p class="text-gray-700 border-l-4 border-yellow-400 pl-4">
+                            Sejak berdirinya kesultanan, Cirebon berkembang pesat sebagai pusat perdagangan, budaya, dan penyebaran Islam. Keberadaan pelabuhan membuatnya menjadi titik penting bagi kerajaan lain maupun bangsa asing, hingga akhirnya menjadi kota besar yang dikenal sampai sekarang sebagai Kota Cirebon.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Bagian Kuliner Khas (Sekarang lebih kotak) --><section id="kuliner" class="py-20 bg-blue-50 rounded-3xl mt-16 shadow-lg border border-blue-100">
+            <h2 class="section-title text-4xl font-extrabold text-gray-900 mb-16 text-center">II. Kuliner Khas Cirebon</h2>
+            <div class="grid md:grid-cols-3 gap-8 px-8">
+                <!-- Card 1: Nasi Jamblang -->
+                <div class="cirebon-card compact-card">
+                    <!-- GAMBAR NASI JAMBLANG DARI IMAGUR (TAUTAN DIPERBAIKI KE DIRECT LINK) -->
+                    <img src="https://i.imgur.com/i9ll40T.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/1F2937/FFD700?text=Nasi+Jamblang+Gagal+Muat'" alt="Nasi Jamblang Cirebon" class="rounded-xl mb-4 shadow-md media-image">
+                    <!-- Teks di bawah foto --><h3 class="text-2xl font-bold text-gray-900 mb-2 mt-3">Nasi Jamblang</h3>
+                    <p class="text-gray-600 flex-grow">Disajikan di atas daun jati, lauknya bervariasi dari sambal goreng, sate kentang, hingga jeroan. Ciri khasnya adalah penyajiannya yang sederhana.</p>
+                </div>
+
+                <!-- Card 2: Empal Gentong -->
+                <div class="cirebon-card compact-card">
+                    <!-- GAMBAR EMPAL GENTONG DARI IMAGUR -->
+                    <img src="https://i.imgur.com/ORwO1CP.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/1F2937/FFD700?text=Empal+Gentong'" alt="Empal Gentong Cirebon" class="rounded-xl mb-4 shadow-md media-image">
+                    <!-- Teks di bawah foto --><h3 class="text-2xl font-bold text-gray-900 mb-2 mt-3">Empal Gentong</h3>
+                    <p class="text-gray-600 flex-grow">Daging sapi atau kerbau berkuah santan kekuningan yang dimasak dalam periuk tanah liat (gentong). Rasanya gurih kaya rempah.</p>
+                </div>
+
+                <!-- Card 3: Tahu Gejrot -->
+                <div class="cirebon-card compact-card">
+                    <!-- GAMBAR TAHU GEJROT DARI IMAGUR -->
+                    <img src="https://i.imgur.com/y3yPPUM.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x300/1F2937/FFD700?text=Tahu+Gejrot'" alt="Tahu Gejrot Cirebon" class="rounded-xl mb-4 shadow-md media-image">
+                    <!-- Teks di bawah foto --><h3 class="text-2xl font-bold text-gray-900 mb-2 mt-3">Tahu Gejrot</h3>
+                    <p class="text-gray-600 flex-grow">Potongan tahu pong yang disiram kuah asam pedas manis dari gula merah, air, dan cuka, serta taburan bawang merah, bawang putih, dan cabai yang diulek kasar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Bagian Pariwisata (Kotak dan Seragam) --><section id="pariwisata" class="py-20">
+            <h2 class="section-title text-4xl font-extrabold text-gray-900 mb-16 text-center">III. Pariwisata</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="cirebon-card p-6 bg-yellow-50">
+                    <!-- GAMBAR KERATON KASEPUHAN DARI IMAGUR -->
+                    <img src="https://i.imgur.com/aBivlpU.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x250/1F2937/FFD700?text=Keraton+Kasepuhan+Cirebon'" alt="Keraton Kasepuhan Cirebon" class="rounded-xl shadow-lg w-full h-auto mb-4 object-cover border-2 border-yellow-300">
+                    <!-- Teks di bawah foto --><h3 class="text-2xl font-bold text-gray-900 mb-2 border-b border-yellow-400 pb-1">Keraton Kasepuhan</h3>
+                    <p class="text-gray-700 mb-4">Istana tertua di Cirebon. Arsitekturnya memadukan unsur Islam, Sunda, Jawa, Tiongkok, dan Eropa, menunjukkan akulturasi yang kaya.</p>
+                </div>
+
+                <div class="cirebon-card p-6 bg-blue-50">
+                    <!-- GAMBAR LAWANG SANGA DARI IMAGUR -->
+                    <img src="https://i.imgur.com/6vFP1kt.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x250/1F2937/FFD700?text=Lawang+Sanga+Cirebon'" alt="Lawang Sanga Cirebon" class="rounded-xl shadow-lg w-full h-auto mb-4 object-cover border-2 border-blue-300">
+                    <!-- Teks di bawah foto --><h3 class="text-2xl font-bold text-gray-900 mb-2 border-b border-yellow-400 pb-1">Lawang Sanga</h3>
+                    <p class="text-700">Bangunan gapura bersejarah yang dikenal memiliki sembilan pintu (Lawang Sanga). Situs ini adalah bagian penting dari kompleks keraton dan sarat makna spiritual.</p>
+                </div>
+
+                <div class="cirebon-card p-6 bg-yellow-50">
+                    <!-- GAMBAR BATIK TRUSMI DARI IMAGUR -->
+                    <img src="https://i.imgur.com/28kwqly.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/400x250/1F2937/FFD700?text=Motif+Batik+Trusmi'" alt="Batik Trusmi Cirebon" class="rounded-xl shadow-lg w-full h-auto mb-4 object-cover border-2 border-yellow-300">
+                    <!-- Teks di bawah foto --><h3 class="text-2xl font-bold text-gray-900 mb-2 border-b border-yellow-400 pb-1">Sentra Batik Trusmi</h3>
+                    <p class="text-gray-700">Pusat kerajinan Batik Cirebon. Tempat terbaik untuk melihat proses membatik dan membeli Batik Mega Mendung asli.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Bagian Seni & Budaya (BARU: Layout Kotak 2 Kolom) -->
+        <section id="seni" class="py-20 bg-blue-50 rounded-3xl mt-16 shadow-2xl border border-blue-100">
+            <h2 class="section-title text-4xl font-extrabold text-gray-900 mb-16 text-center">IV. Seni & Budaya</h2>
+            <div class="grid md:grid-cols-2 gap-8 p-8">
+                
+                <!-- CARD 1: BATIK MEGA MENDUNG -->
+                <div class="cirebon-card compact-card bg-white h-full">
+                    <!-- GAMBAR BATIK MEGA MENDUNG DARI IMAGUR -->
+                    <img src="https://i.imgur.com/1PHct0a.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/500x300/1F2937/FFD700?text=Motif+Batik+Mega+Mendung'" alt="Ilustrasi Batik Mega Mendung" class="rounded-xl shadow-lg w-full mb-4 media-image border-4 border-blue-700">
+                    
+                    <div class="w-full">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2 border-b border-yellow-400 pb-1">Batik Mega Mendung</h3>
+                        <p class="text-lg leading-relaxed text-gray-700">Ikon Cirebon. Motif awan besar ini melambangkan kebesaran alam, kesabaran, dan ketenangan jiwa seorang pemimpin. Desain ini dipengaruhi oleh budaya Tiongkok.</p>
+                    </div>
+                </div>
+
+                <!-- CARD 2: TARI TOPENG CIREBON -->
+                <div class="cirebon-card compact-card bg-white h-full">
+                    <!-- GAMBAR TARI TOPENG CIREBON DARI IMAGUR (TAUTAN BARU) -->
+                    <img src="https://i.imgur.com/hVpKrjc.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/500x300/1F2937/FFD700?text=Tari+Topeng+Cirebon'" alt="Penari Topeng Cirebon" class="rounded-xl shadow-lg w-full mb-4 media-image border-4 border-yellow-400">
+                    
+                    <div class="w-full">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-2 border-b border-yellow-400 pb-1">Tari Topeng Cirebon</h3>
+                        <p class="text-lg leading-relaxed text-gray-700">Tarian klasik yang menceritakan perjalanan hidup manusia melalui lima karakter topeng (Panji, Samba, Rumyang, Tumenggung, Kelana). Setiap topeng mewakili fase dan watak yang berbeda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Bagian Keagamaan --><section id="agama" class="py-20">
+            <h2 class="section-title text-4xl font-extrabold text-gray-900 mb-16 text-center">V. Keagamaan</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- CARD 1: ISLAM -->
+                <div class="cirebon-card bg-white shadow-xl p-6 md:col-span-1">
+                    <div class="flex items-center space-x-3 mb-4 border-b border-yellow-400 pb-2 w-full">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600"><i data-lucide="mosque" class="w-7 h-7"></i></div>
+                        <h3 class="text-2xl font-bold text-gray-800">1. Islam (Mayoritas & Berpengaruh)</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4 font-semibold">Cirebon adalah pusat dakwah Wali Songo, terutama:</p>
+                    
+                    <ul class="list-disc ml-5 space-y-2 text-gray-600">
+                        <li>**Sunan Gunung Jati (Syarif Hidayatullah)**: Tokoh penting penyebaran Islam di tatar Sunda.</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-gray-800 mt-6 mb-2">Tempat Keagamaan:</h4>
+                    <ul class="list-disc ml-5 space-y-1 text-sm text-gray-600">
+                        <li>Makam Sunan Gunung Jati (ziarah terbesar di Jawa Barat)</li>
+                        <li>Masjid Agung Sang Cipta Rasa (dibangun oleh Wali Songo)</li>
+                        <li>Masjid Raya At-Taqwa (ikon modern di Cirebon)</li>
+                        <li>Keraton Kasepuhan & Kanoman (saratan nilai Islam & budaya)</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-gray-800 mt-6 mb-2">Tradisi Khas:</h4>
+                    <ul class="list-disc ml-5 space-y-1 text-sm text-gray-600">
+                        <li>Muludan / Panjang Jimat (peringatan kelahiran Nabi Muhammad SAW)</li>
+                        <li>Grebeg Syawal</li>
+                        <li>Sedekah Laut</li>
+                    </ul>
+                </div>
+                
+                <!-- CARD 2: KRISTEN -->
+                <div class="cirebon-card bg-white shadow-xl p-6 h-full">
+                    <div class="flex items-center space-x-3 mb-4 border-b border-yellow-400 pb-2 w-full">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600"><i data-lucide="church" class="w-7 h-7"></i></div>
+                        <h3 class="text-2xl font-bold text-gray-800">2. Kristen (Protestan & Katolik)</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">Umat Kristen memiliki tempat ibadah yang beberapa di antaranya sudah berdiri sejak zaman kolonial dan masih aktif.</p>
+                    
+                    <h4 class="text-xl font-bold text-gray-800 mt-6 mb-2">Tempat Ibadah:</h4>
+                    <ul class="list-disc ml-5 space-y-1 text-sm text-gray-600">
+                        <li>Gereja Katedral Santo Yusuf Cirebon (gereja tua, arsitektur Belanda)</li>
+                        <li>Gereja Kristen Jawa (GKJ) Cirebon</li>
+                        <li>Griya Kadesi Cirebon</li>
+                    </ul>
+                </div>
+
+                <!-- CARD 3: TIONGHOA / BUDDHA -->
+                <div class="cirebon-card bg-white shadow-xl p-6 h-full">
+                    <div class="flex items-center space-x-3 mb-4 border-b border-yellow-400 pb-2 w-full">
+                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600"><i data-lucide="landmark" class="w-7 h-7"></i></div>
+                        <h3 class="text-2xl font-bold text-gray-800">3. Keagamaan Tionghoa & Buddha</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">Cirebon memiliki pengaruh Tionghoa yang kuat sejak masa perdagangan maritim, menunjukkan akulturasi yang tinggi.</p>
+                    
+                    <h4 class="text-xl font-bold text-gray-800 mt-6 mb-2">Tempat Ibadah:</h4>
+                    <ul class="list-disc ml-5 space-y-1 text-sm text-gray-600">
+                        <li>Vihara Dewi Welas Asih (klenteng tertua & paling terkenal)</li>
+                        <li>Vihara Buddhi Dharma</li>
+                        <li>Kelenteng Talang</li>
+                    </ul>
+                    <p class="text-gray-700 mt-4 text-sm">Tempat-tempat ini menjadi pusat perayaan seperti Imlek dan Cap Go Meh yang meriah.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. Fitur Gemini API: Tanya Pakar Budaya Cirebon -->
+    <section id="gemini-expert" class="py-20 bg-blue-50 rounded-3xl mt-16 shadow-2xl border border-blue-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="section-title text-4xl font-extrabold text-gray-900 mb-10">
+                ✨ Tanya Pakar Budaya Cirebon ✨
+            </h2>
+            <p class="text-lg text-gray-700 mb-8">Dapatkan wawasan mendalam dan ringkas tentang sejarah, kuliner, atau budaya Cirebon dari ahli AI kami. Pertanyaan apa yang ingin Anda ajukan hari ini?</p>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg border-t-8 border-yellow-400 space-y-4">
+                <!-- Input -->
+                <input type="text" id="gemini-input" placeholder="Contoh: Apa keunikan Empal Gentong Cirebon?" class="w-full p-4 border border-gray-300 rounded-lg focus:ring-yellow-500 focus:border-yellow-500 text-lg">
+                
+                <!-- Button -->
+                <button onclick="handleAskExpert()" class="w-full bg-yellow-500 text-gray-900 font-bold py-3 px-6 rounded-lg shadow-md hover:bg-yellow-600 transition duration-300 transform hover:scale-[1.01] uppercase">
+                    Tanya Pakar Sekarang
+                </button>
+
+                <!-- Loading Indicator -->
+                <div id="loading-spinner" class="hidden text-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500 mx-auto"></div>
+                    <p class="mt-2 text-gray-800">Mencari jawaban dari sumber terpercaya...</p>
+                </div>
+
+                <!-- Result Area -->
+                <div id="gemini-result" class="text-left p-4 bg-yellow-50 rounded-lg mt-4 text-lg border-l-4 border-yellow-500 min-h-[50px]">
+                    <!-- Hasil LLM akan muncul di sini -->
+                </div>
+                
+                <!-- Sources Area -->
+                <div id="gemini-sources" class="text-left mt-2">
+                    <!-- Sumber grounding akan muncul di sini -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer --><footer class="bg-dark text-white py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-extrabold mb-3 text-yellow-400">Kunjungi Kota Cirebon!</h3>
+            <p class="text-base text-gray-400">&copy; 2024 Eksplorasi Budaya Cirebon. Dibuat dengan desain warna cerah.</p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="#home" class="text-yellow-400 hover:text-yellow-300 transition duration-300 font-medium text-lg">Kembali ke Atas</a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Script Lucide Icons untuk menggantikan placeholder ikon --><script>
+        lucide.createIcons();
+        
+        // --- LOGIKA INTEGRASI GEMINI API ---
+
+        const API_KEY = ""; // Kunci API dibiarkan kosong
+        const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`;
+
+        // Utility function untuk fetch dengan retry (exponential backoff)
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status !== 429) { // Bukan error rate limit
+                        return response;
+                    }
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    const delay = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+            throw new Error("Mencapai batas maksimum percobaan koneksi.");
+        }
+
+        async function runGeminiQuery(query) {
+            const resultDiv = document.getElementById('gemini-result');
+            const sourcesDiv = document.getElementById('gemini-sources');
+            const loadingEl = document.getElementById('loading-spinner');
+            
+            // Hapus hasil dan tampilkan loading
+            resultDiv.innerHTML = 'Mempersiapkan wawasan...';
+            sourcesDiv.innerHTML = '';
+            loadingEl.classList.remove('hidden');
+
+            const systemPrompt = "Anda adalah seorang Pakar Budaya dan Sejarah Cirebon. Tugas Anda adalah memberikan ringkasan informatif dan akurat yang didasarkan pada sumber yang ditemukan. Berikan jawaban dalam bahasa Indonesia yang formal namun ramah, maksimal 4 kalimat.";
+
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                // Menggunakan Google Search untuk grounding data terbaru
+                tools: [{ "google_search": {} }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            try {
+                const response = await fetchWithRetry(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    resultDiv.innerHTML = `<p class="text-gray-800">${text}</p>`;
+
+                    // Ekstrak sumber grounding
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title,
+                            }))
+                            .filter(source => source.uri && source.title); 
+                    }
+
+                    if (sources.length > 0) {
+                        const sourceList = sources.map(s => 
+                            `<li class="truncate"><a href="${s.uri}" target="_blank" class="text-gray-600 hover:text-gray-900 hover:underline">${s.title}</a></li>`
+                        ).join('');
+                        sourcesDiv.innerHTML = `<h4 class="font-semibold mt-4 text-sm text-gray-600">Sumber Referensi:</h4><ul class="list-disc ml-5 text-xs text-gray-500 space-y-1">${sourceList}</ul>`;
+                    }
+
+                } else {
+                    resultDiv.innerHTML = '<p class="text-gray-500">Gagal mendapatkan jawaban dari Pakar Budaya. Coba pertanyaan lain.</p>';
+                    console.error("API response missing content:", result);
+                }
+
+            } catch (error) {
+                resultDiv.innerHTML = '<p class="text-gray-500">Terjadi kesalahan pada jaringan atau API. Silakan coba lagi.</p>';
+                console.error("API Call Error:", error);
+            } finally {
+                loadingEl.classList.add('hidden');
+            }
+        }
+
+        // Fungsi untuk menangani klik tombol
+        function handleAskExpert() {
+            const input = document.getElementById('gemini-input');
+            const query = input.value.trim();
+            if (query) {
+                runGeminiQuery(query);
+            } else {
+                document.getElementById('gemini-result').innerHTML = '<p class="text-gray-500">Silakan masukkan pertanyaan tentang Cirebon!</p>';
+            }
+        }
+
+    </script>
+
+</body>
+</html>
